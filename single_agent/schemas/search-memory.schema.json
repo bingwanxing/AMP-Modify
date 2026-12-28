@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-agent search and memory definitions",
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iteration", "budget", "candidate_statistics", "progress"],
+      "properties": {
+        "iteration": { "type": "integer", "minimum": 0 },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_iterations", "remaining_iterations", "tool_calls_remaining"],
+          "properties": {
+            "max_iterations": { "type": "integer", "minimum": 1 },
+            "remaining_iterations": { "type": "integer", "minimum": 0 },
+            "tool_calls_remaining": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "candidate_statistics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "num_generated",
+            "num_valid",
+            "num_qualified",
+            "best_objective_delta",
+            "mean_top_k_score",
+            "diversity",
+            "uncertainty"
+          ],
+          "properties": {
+            "num_generated": { "type": "integer", "minimum": 0 },
+            "num_valid": { "type": "integer", "minimum": 0 },
+            "num_qualified": { "type": "integer", "minimum": 0 },
+            "best_objective_delta": { "type": "number" },
+            "mean_top_k_score": { "type": "number" },
+            "diversity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "uncertainty": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "progress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["improvement_from_last_round", "stagnation_rounds"],
+          "properties": {
+            "improvement_from_last_round": { "type": "number" },
+            "stagnation_rounds": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "patternRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern", "observation", "planner_implication", "hypothesis_ids", "candidate_ids"],
+      "properties": {
+        "pattern": { "type": "string", "minLength": 1 },
+        "observation": { "type": "string", "minLength": 1 },
+        "planner_implication": { "type": "string", "minLength": 1 },
+        "hypothesis_ids": { "$ref": "#/$defs/stringList" },
+        "candidate_ids": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "toolObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tool", "query", "result", "round"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "query": true,
+        "result": true,
+        "round": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_history",
+        "successful_patterns",
+        "failed_patterns",
+        "rejected_hypotheses",
+        "tool_history"
+      ],
+      "properties": {
+        "decision_history": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": true }
+        },
+        "successful_patterns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/patternRecord" }
+        },
+        "failed_patterns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/patternRecord" }
+        },
+        "rejected_hypotheses": { "$ref": "#/$defs/stringList" },
+        "tool_history": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/toolObservation" }
+        }
+      }
+    }
+  }
+}

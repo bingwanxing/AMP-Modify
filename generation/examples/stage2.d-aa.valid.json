@@ -1,0 +1,20 @@
+{
+  "instructions": [
+    {
+      "operation": {
+        "type": "D_AMINO_ACID_SUBSTITUTION",
+        "positions": [3]
+      },
+      "supporting_evidence_ids": [],
+      "selection_basis": "RULES_ONLY_NO_EVIDENCE"
+    },
+    {
+      "operation": {
+        "type": "D_AMINO_ACID_SUBSTITUTION",
+        "positions": [6, 2]
+      },
+      "supporting_evidence_ids": [],
+      "selection_basis": "RULES_ONLY_NO_EVIDENCE"
+    }
+  ]
+}

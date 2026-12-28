@@ -1,0 +1,27 @@
+{
+  "instructions": [
+    {
+      "operation": {
+        "type": "LIPIDATION",
+        "attachment_site": {
+          "kind": "N_TERMINUS"
+        },
+        "lipid_id": "OCTANOYL_C8"
+      },
+      "supporting_evidence_ids": [],
+      "selection_basis": "RULES_ONLY_NO_EVIDENCE"
+    },
+    {
+      "operation": {
+        "type": "LIPIDATION",
+        "attachment_site": {
+          "kind": "LYS_SIDECHAIN",
+          "position": 3
+        },
+        "lipid_id": "DODECANOYL_C12"
+      },
+      "supporting_evidence_ids": [],
+      "selection_basis": "RULES_ONLY_NO_EVIDENCE"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-agent AMP design state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task", "evidence", "hypotheses", "candidates", "search", "memory"],
+  "properties": {
+    "schema_version": { "const": "1.3" },
+    "task": { "$ref": "task.schema.json" },
+    "evidence": { "$ref": "evidence-hypothesis.schema.json#/$defs/evidence" },
+    "hypotheses": {
+      "type": "array",
+      "items": { "$ref": "evidence-hypothesis.schema.json#/$defs/hypothesis" }
+    },
+    "candidates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidates"],
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "items": { "$ref": "candidate.schema.json" }
+        }
+      }
+    },
+    "search": { "$ref": "search-memory.schema.json#/$defs/search" },
+    "memory": { "$ref": "search-memory.schema.json#/$defs/memory" }
+  }
+}

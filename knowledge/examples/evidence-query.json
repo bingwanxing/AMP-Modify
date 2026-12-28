@@ -1,0 +1,31 @@
+{
+  "parent_sequence": "ACKMAECK",
+  "modification_type": "LIPIDATION",
+  "target_family": "Staphylococcaceae",
+  "target_species": null,
+  "assay_context": null,
+  "legal_space": {
+    "unique_space_size": 15,
+    "legal_attachment_sites": [
+      { "kind": "N_TERMINUS" },
+      { "kind": "LYS_SIDECHAIN", "position": 3 },
+      { "kind": "LYS_SIDECHAIN", "position": 8 }
+    ],
+    "legal_lipid_ids": [
+      "OCTANOYL_C8",
+      "DECANOYL_C10",
+      "DODECANOYL_C12",
+      "TETRADECANOYL_C14",
+      "HEXADECANOYL_C16"
+    ]
+  },
+  "objectives": [
+    {
+      "property": "ANTIMICROBIAL_ACTIVITY",
+      "desired_trend": "IMPROVE",
+      "priority": 1
+    }
+  ],
+  "exclude_evidence_ids": [],
+  "knowledge_version": "1.0.0"
+}

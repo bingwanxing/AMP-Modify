@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMP modification generation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["parent_sequence", "design_objective"],
+  "properties": {
+    "parent_sequence": {
+      "type": "string",
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$"
+    },
+    "allowed_modifications": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "C_TERMINAL_AMIDATION",
+          "N_TERMINAL_ACETYLATION",
+          "D_AMINO_ACID_SUBSTITUTION",
+          "LIPIDATION",
+          "DISULFIDE_BOND",
+          "HEAD_TO_TAIL_CYCLIZATION",
+          "LACTAM_BRIDGE",
+          "N_METHYLATION",
+          "ORNITHINE",
+          "D_ORNITHINE",
+          "DIAMINOBUTYRIC_ACID",
+          "D_DIAMINOBUTYRIC_ACID",
+          "DIAMINOPROPIONIC_ACID",
+          "NORLEUCINE",
+          "HYDROCARBON_STAPLE",
+          "NONCANONICAL_RESIDUE_SUBSTITUTION",
+          "PEGYLATION",
+          "GLYCOSYLATION",
+          "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+          "BRANCHED_LIPIDATION"
+        ]
+      }
+    },
+    "allowed_modification_categories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "TERMINAL_MODIFICATION",
+          "CHIRALITY_AND_RESIDUE",
+          "PENDANT_GROUP",
+          "TOPOLOGY",
+          "BACKBONE_AND_SCAFFOLD",
+          "UNKNOWN_OR_UNRESOLVED"
+        ]
+      }
+    },
+    "protected_positions": {
+      "type": "array",
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "candidate_budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "design_objective": {
+      "$ref": "#/$defs/designObjective"
+    }
+  },
+  "$defs": {
+    "designObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_family", "relative_to", "objectives"],
+      "properties": {
+        "target_family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "relative_to": {
+          "const": "PARENT"
+        },
+        "objectives": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/propertyObjective"
+          }
+        }
+      }
+    },
+    "propertyObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["property", "desired_trend", "priority"],
+      "properties": {
+        "property": {
+          "enum": [
+            "ANTIMICROBIAL_ACTIVITY",
+            "TARGET_SELECTIVITY",
+            "HEMOLYTIC_SAFETY",
+            "HOST_CELL_SAFETY",
+            "PROTEASE_STABILITY",
+            "SOLUBILITY",
+            "AGGREGATION_RESISTANCE"
+          ]
+        },
+        "desired_trend": {
+          "enum": ["IMPROVE", "WORSEN", "PRESERVE_OR_IMPROVE"]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        }
+      }
+    }
+  }
+}

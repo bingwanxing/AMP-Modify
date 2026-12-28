@@ -1,0 +1,113 @@
+{
+  "registry_name": "amp_structure_templates",
+  "template_version": "1.2.0",
+  "base_peptide": {
+    "builder": "RDKIT_MOL_FROM_SEQUENCE",
+    "protonation_policy": "RDKIT_NEUTRAL_PEPTIDE",
+    "include_counterions": false,
+    "include_solvent": false
+  },
+  "atom_names": {
+    "n_terminus": "N",
+    "backbone_carbonyl": "C",
+    "c_terminal_leaving_oxygen": "OXT",
+    "lysine_amine": "NZ",
+    "cysteine_sulfur": "SG",
+    "aspartate_carboxyl_carbon": "CG",
+    "glutamate_carboxyl_carbon": "CD"
+  },
+  "d_amino_acid_stereocenters": {
+    "A": ["CA"],
+    "C": ["CA"],
+    "D": ["CA"],
+    "E": ["CA"],
+    "F": ["CA"],
+    "H": ["CA"],
+    "I": ["CA", "CB"],
+    "K": ["CA"],
+    "L": ["CA"],
+    "M": ["CA"],
+    "N": ["CA"],
+    "P": ["CA"],
+    "Q": ["CA"],
+    "R": ["CA"],
+    "S": ["CA"],
+    "T": ["CA", "CB"],
+    "V": ["CA"],
+    "W": ["CA"],
+    "Y": ["CA"]
+  },
+  "lipid_acyl_carbon_counts": {
+    "OCTANOYL_C8": 8,
+    "DECANOYL_C10": 10,
+    "DODECANOYL_C12": 12,
+    "TETRADECANOYL_C14": 14,
+    "HEXADECANOYL_C16": 16
+  },
+  "lipid_acyl_fragments": {
+    "UNDEC_10_ENOYL_C11": "*C(=O)CCCCCCCCC=C",
+    "SIX_HEPTADECYNOYL_C17": "*C(=O)CCCCC#CCCCCCCCCCC",
+    "SIX_ICOSYNOYL_C20": "*C(=O)CCCCC#CCCCCCCCCCCCCC",
+    "FOUR_METHOXY_DECANOYL_C10": "*C(=O)CCC(OC)CCCCCC",
+    "SEVENTEEN_METHYL_13Z_OCTADECENOYL_C18": "*C(=O)CCCCCCCCCCC/C=C\\CCC(C)C"
+  },
+  "noncanonical_residue_edits": {
+    "ORNITHINE": {
+      "source_residue": "K",
+      "amine_atom": "CE",
+      "remove_atoms": ["NZ"],
+      "invert_alpha_stereochemistry": false
+    },
+    "D_ORNITHINE": {
+      "source_residue": "K",
+      "amine_atom": "CE",
+      "remove_atoms": ["NZ"],
+      "invert_alpha_stereochemistry": true
+    },
+    "DIAMINOBUTYRIC_ACID": {
+      "source_residue": "K",
+      "amine_atom": "CD",
+      "remove_atoms": ["CE", "NZ"],
+      "invert_alpha_stereochemistry": false
+    },
+    "D_DIAMINOBUTYRIC_ACID": {
+      "source_residue": "K",
+      "amine_atom": "CD",
+      "remove_atoms": ["CE", "NZ"],
+      "invert_alpha_stereochemistry": true
+    },
+    "DIAMINOPROPIONIC_ACID": {
+      "source_residue": "K",
+      "amine_atom": "CG",
+      "remove_atoms": ["CD", "CE", "NZ"],
+      "invert_alpha_stereochemistry": false
+    },
+    "NORLEUCINE": {
+      "source_residue": "M",
+      "carbon_atom": "SD",
+      "invert_alpha_stereochemistry": false
+    }
+  },
+  "hydrocarbon_staples": {
+    "S5_I_I4": {
+      "sequence_span": 4,
+      "bridge_carbon_count": 8,
+      "double_bond_after_carbon": 4,
+      "alpha_methyl_groups_per_endpoint": 1
+    }
+  },
+  "backbone_residue_templates": {
+    "AHX": {
+      "source_residues": ["L"],
+      "backbone_methylene_count": 5
+    }
+  },
+  "attachment_fragments": {
+    "MPEG6_ACETYL": "[*:1]C(=O)COCCOCCOCCOCCOCCOC",
+    "N_TERMINAL_THR_O_GLCNAC": "[*:1]C(=O)[C@@H](N)C(O[C@H]1O[C@H](CO)[C@@H](O)[C@@H](O)[C@@H]1NC(C)=O)C",
+    "LYS_BIS_OCTANOYL": "[*:1]C(=O)[C@@H](NC(=O)CCCCCCC)CCCCNC(=O)CCCCCCC"
+  },
+  "cyclization_fragments": {
+    "C_TERMINAL_GLU_SIDECHAIN_TO_N_TERMINUS": "[*:1]N[C@@H](CC[C:2](=O)[O:3])C(=O)N"
+  }
+}

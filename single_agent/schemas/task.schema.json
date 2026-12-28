@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-agent AMP task specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_sequence",
+    "target_family",
+    "objective",
+    "secondary_objectives",
+    "hard_constraints",
+    "generation_requirement"
+  ],
+  "properties": {
+    "source_sequence": {
+      "type": "string",
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$"
+    },
+    "target_family": {
+      "enum": [
+        "Enterobacteriaceae",
+        "Pseudomonadaceae",
+        "Staphylococcaceae",
+        "Enterococcaceae",
+        "other Gram-negative",
+        "other Gram-positive",
+        "fungi"
+      ]
+    },
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["property", "direction", "target_delta"],
+      "properties": {
+        "property": { "type": "string", "minLength": 1 },
+        "direction": { "enum": ["improve", "neutral", "worsen"] },
+        "target_delta": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "secondary_objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["property", "direction", "weight"],
+        "properties": {
+          "property": { "type": "string", "minLength": 1 },
+          "direction": { "enum": ["maintain", "improve", "worsen"] },
+          "weight": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "hard_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_edits", "allowed_edit_types", "forbidden_residues", "length_range"],
+      "properties": {
+        "max_edits": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "allowed_edit_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "forbidden_residues": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "length_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "generation_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_candidates", "desired_candidates"],
+      "properties": {
+        "min_candidates": { "type": "integer", "minimum": 1 },
+        "desired_candidates": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "parent_chemical_context": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "isomeric_smiles",
+        "modification_events",
+        "reconstruction_operations"
+      ],
+      "properties": {
+        "isomeric_smiles": { "type": "string", "minLength": 1 },
+        "modification_events": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "object" }
+        },
+        "reconstruction_operations": {
+          "type": ["array", "null"],
+          "items": { "$ref": "../../generation/schemas/operation.schema.json" }
+        }
+      }
+    }
+  }
+}

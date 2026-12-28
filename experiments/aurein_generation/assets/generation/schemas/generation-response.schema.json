@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMP modification generation response",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/generationResult"
+    },
+    {
+      "$ref": "#/$defs/invalidRequest"
+    }
+  ],
+  "$defs": {
+    "failureCode": {
+      "enum": [
+        "INVALID_SEQUENCE_LENGTH",
+        "INVALID_SEQUENCE_CHARACTER",
+        "EMPTY_ALLOWED_MODIFICATIONS",
+        "EMPTY_ALLOWED_MODIFICATION_CATEGORIES",
+        "UNKNOWN_MODIFICATION_TYPE",
+        "MODIFICATION_CATEGORY_MISMATCH",
+        "INVALID_PROTECTED_POSITION",
+        "INVALID_CANDIDATE_BUDGET",
+        "NO_APPLICABLE_MODIFICATION",
+        "BUDGET_BELOW_REQUIRED_COVERAGE",
+        "SCHEMA_VALIDATION_FAILED",
+        "RULE_VALIDATION_FAILED",
+        "STRUCTURE_COMPILATION_FAILED"
+      ]
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/failureCode"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string"
+        },
+        "modification_type": {
+          "enum": [
+            "C_TERMINAL_AMIDATION",
+            "N_TERMINAL_ACETYLATION",
+            "D_AMINO_ACID_SUBSTITUTION",
+            "LIPIDATION",
+            "DISULFIDE_BOND",
+            "HEAD_TO_TAIL_CYCLIZATION",
+            "LACTAM_BRIDGE",
+            "N_METHYLATION",
+            "ORNITHINE",
+            "D_ORNITHINE",
+            "DIAMINOBUTYRIC_ACID",
+            "D_DIAMINOBUTYRIC_ACID",
+            "DIAMINOPROPIONIC_ACID",
+            "NORLEUCINE",
+            "HYDROCARBON_STAPLE",
+            "NONCANONICAL_RESIDUE_SUBSTITUTION",
+            "PEGYLATION",
+            "GLYCOSYLATION",
+            "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+            "BRANCHED_LIPIDATION",
+            "CANONICAL_RESIDUE_SUBSTITUTION"
+          ]
+        },
+        "missing_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "operation",
+        "display_sequence",
+        "isomeric_smiles",
+        "structure_key"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "operation": {
+          "$ref": "operation.schema.json"
+        },
+        "modification_event": {
+          "$ref": "instruction-generation-response.schema.json#/$defs/modificationEvent"
+        },
+        "display_sequence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isomeric_smiles": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structure_key": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_budget",
+        "generated_count",
+        "applicable_modification_count",
+        "space_exhausted"
+      ],
+      "properties": {
+        "candidate_budget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "generated_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applicable_modification_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "space_exhausted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "generationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "request_id",
+        "parent_sequence",
+        "schema_version",
+        "rule_version",
+        "summary",
+        "candidates",
+        "generation_failures"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "SPACE_EXHAUSTED",
+            "PARTIAL_SUCCESS",
+            "GENERATION_FAILED"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_sequence": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$"
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "rule_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "summary": {
+          "$ref": "#/$defs/summary"
+        },
+        "candidates": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/candidate"
+          }
+        },
+        "generation_failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/failure"
+          }
+        }
+      }
+    },
+    "invalidRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "request_id",
+        "errors"
+      ],
+      "properties": {
+        "status": {
+          "const": "INVALID_REQUEST"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "errors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/failure"
+          }
+        }
+      }
+    }
+  }
+}

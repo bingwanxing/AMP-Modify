@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 2 evidence bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "knowledge_version",
+    "retrieval_config_version",
+    "retrieval_config",
+    "query_summary",
+    "coverage",
+    "parent_features",
+    "modification_prior",
+    "examples",
+    "bundle_hash"
+  ],
+  "properties": {
+    "knowledge_version": { "type": ["string", "null"] },
+    "retrieval_config_version": { "type": "string", "minLength": 1 },
+    "retrieval_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "score_weights",
+        "evidence_quality_scores",
+        "assay_comparability_scores",
+        "selection"
+      ],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "score_weights": { "type": "object" },
+        "evidence_quality_scores": { "type": "object" },
+        "assay_comparability_scores": { "type": "object" },
+        "selection": { "type": "object" }
+      }
+    },
+    "query_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modification_type", "target_family", "assay_specificity"],
+      "properties": {
+        "modification_type": { "type": "string", "minLength": 1 },
+        "target_family": { "type": "string", "minLength": 1 },
+        "assay_specificity": { "enum": ["FAMILY_ONLY", "SPECIES", "ASSAY_CONTEXT"] }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "eligible_evidence_count",
+        "quality_counts",
+        "source_counts",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "HIGH_CONFIDENCE_AVAILABLE",
+            "NO_MATCHED_EVIDENCE",
+            "NO_HIGH_CONFIDENCE_EVIDENCE",
+            "TARGET_FAMILY_MISMATCH",
+            "KNOWLEDGE_DISABLED",
+            "KNOWLEDGE_UNAVAILABLE"
+          ]
+        },
+        "eligible_evidence_count": { "type": "integer", "minimum": 0 },
+        "quality_counts": { "type": "object" },
+        "source_counts": { "type": "object" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "parent_features": { "type": "object" },
+    "modification_prior": { "type": "object" },
+    "examples": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "historical_parent",
+          "historical_operation",
+          "target_family",
+          "observed_effect",
+          "evidence_quality",
+          "relevance",
+          "limitations"
+        ],
+        "properties": {
+          "evidence_id": { "type": "string", "pattern": "^EV_[0-9a-f]{24}$" },
+          "historical_parent": { "type": "string", "minLength": 5 },
+          "historical_operation": { "type": "object" },
+          "target_family": { "type": "string", "minLength": 1 },
+          "observed_effect": { "enum": ["IMPROVE", "NEUTRAL", "WORSEN"] },
+          "evidence_quality": { "type": "string", "minLength": 1 },
+          "relevance": { "type": "object" },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "bundle_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

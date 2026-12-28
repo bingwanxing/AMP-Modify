@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-agent AMP candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "sequence",
+    "parent",
+    "edits",
+    "hypothesis_id",
+    "rationale",
+    "constraint_check",
+    "tool_predictions",
+    "external_evaluation",
+    "objective_delta",
+    "edit_distance",
+    "status",
+    "operations"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "string", "minLength": 1 },
+    "parent": { "type": "string", "minLength": 1 },
+    "edits": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edit" }
+    },
+    "hypothesis_id": { "type": "string", "minLength": 1 },
+    "rationale": { "type": "string", "minLength": 1 },
+    "constraint_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "violations"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "violations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "tool_predictions": { "type": "object", "additionalProperties": true },
+    "external_evaluation": {
+      "oneOf": [
+        { "$ref": "#/$defs/externalEvaluation" },
+        { "type": "null" }
+      ]
+    },
+    "objective_delta": { "type": ["number", "null"] },
+    "edit_distance": { "type": "integer", "minimum": 0 },
+    "status": { "enum": ["generated", "invalid", "evaluated", "selected", "rejected"] },
+    "operations": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "event_backed_input": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edit_type", "position", "from", "to", "parameters"],
+      "properties": {
+        "edit_type": { "type": "string", "minLength": 1 },
+        "position": { "type": ["integer", "null"], "minimum": 1 },
+        "from": { "type": ["string", "null"], "minLength": 1 },
+        "to": { "type": ["string", "null"], "minLength": 1 },
+        "parameters": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "externalEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_score", "secondary_scores", "qualified", "uncertainty"],
+      "properties": {
+        "target_score": { "type": "number" },
+        "secondary_scores": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "qualified": { "type": "boolean" },
+        "uncertainty": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

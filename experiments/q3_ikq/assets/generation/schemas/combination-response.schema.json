@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screened AMP single-level combination response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "source", "summary", "candidates"],
+  "properties": {
+    "schema_version": { "const": "2.0" },
+    "status": { "enum": ["SUCCESS", "LIMIT_REACHED", "NO_COMPATIBLE_COMBINATIONS"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_path", "singles_input_path", "selection_policy"],
+      "properties": {
+        "input_path": { "type": "string", "minLength": 1 },
+        "singles_input_path": { "type": "string", "minLength": 1 },
+        "selection_policy": { "const": "CALLER_SUPPLIED_SCREENED_CANDIDATES" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed_candidate_count",
+        "selected_single_count",
+        "parent_sequence_count",
+        "target_operation_count",
+        "evaluated_expansion_count",
+        "rejection_counts",
+        "compatible_expansion_count",
+        "generated_count",
+        "truncated_parent_count",
+        "max_combinations_per_parent",
+        "max_operations_per_candidate"
+      ],
+      "properties": {
+        "seed_candidate_count": { "type": "integer", "minimum": 0 },
+        "selected_single_count": { "type": "integer", "minimum": 0 },
+        "parent_sequence_count": { "type": "integer", "minimum": 0 },
+        "target_operation_count": { "type": "integer", "minimum": 2, "maximum": 8 },
+        "evaluated_expansion_count": { "type": "integer", "minimum": 0 },
+        "rejection_counts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "compatible_expansion_count": { "type": "integer", "minimum": 0 },
+        "generated_count": { "type": "integer", "minimum": 0 },
+        "truncated_parent_count": { "type": "integer", "minimum": 0 },
+        "max_combinations_per_parent": { "type": "integer", "minimum": 1 },
+        "max_operations_per_candidate": { "type": "integer", "minimum": 2, "maximum": 8 }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "parent_sequence",
+          "operations",
+          "source_candidate_ids",
+          "operation_count",
+          "distinct_modification_type_count",
+          "combination_depth",
+          "display_sequence"
+        ],
+        "properties": {
+          "candidate_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "parent_sequence": {
+            "type": "string",
+            "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$"
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": { "$ref": "operation.schema.json" }
+          },
+          "source_candidate_ids": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          },
+          "operation_count": { "type": "integer", "minimum": 2, "maximum": 8 },
+          "distinct_modification_type_count": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "combination_depth": { "type": "integer", "minimum": 2, "maximum": 8 },
+          "display_sequence": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matched-pair evidence query",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "parent_sequence",
+    "modification_type",
+    "target_family",
+    "legal_space",
+    "objectives",
+    "exclude_evidence_ids"
+  ],
+  "properties": {
+    "parent_sequence": {
+      "type": "string",
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$"
+    },
+    "modification_type": {
+      "enum": [
+        "C_TERMINAL_AMIDATION",
+        "N_TERMINAL_ACETYLATION",
+        "D_AMINO_ACID_SUBSTITUTION",
+        "LIPIDATION",
+        "DISULFIDE_BOND",
+        "HEAD_TO_TAIL_CYCLIZATION",
+        "LACTAM_BRIDGE",
+        "N_METHYLATION",
+        "ORNITHINE",
+        "D_ORNITHINE",
+        "DIAMINOBUTYRIC_ACID",
+        "D_DIAMINOBUTYRIC_ACID",
+        "DIAMINOPROPIONIC_ACID",
+        "NORLEUCINE",
+        "HYDROCARBON_STAPLE",
+        "NONCANONICAL_RESIDUE_SUBSTITUTION",
+        "PEGYLATION",
+        "GLYCOSYLATION",
+        "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+        "BRANCHED_LIPIDATION"
+      ]
+    },
+    "target_family": { "type": "string", "minLength": 1 },
+    "target_species": { "type": ["string", "null"] },
+    "assay_context": { "type": ["object", "null"] },
+    "legal_space": { "type": "object" },
+    "objectives": { "type": "array", "items": { "type": "object" } },
+    "exclude_evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^EV_[0-9a-f]{24}$" }
+    },
+    "knowledge_version": { "type": ["string", "null"] }
+  }
+}

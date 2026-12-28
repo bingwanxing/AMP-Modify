@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-agent evidence and hypothesis definitions",
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "toolObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tool", "query", "result", "round"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "query": true,
+        "result": true,
+        "round": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_features",
+        "sequence_annotations",
+        "knowledge_evidence",
+        "tool_observations",
+        "uncertainty"
+      ],
+      "properties": {
+        "baseline_features": { "type": "object", "additionalProperties": true },
+        "sequence_annotations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "region", "feature", "confidence"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "region": true,
+              "feature": { "type": "string", "minLength": 1 },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "knowledge_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "claim", "source", "support", "confidence"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "claim": { "type": "string", "minLength": 1 },
+              "source": { "type": "string", "minLength": 1 },
+              "support": { "enum": ["support", "conflict"] },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "tool_observations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/toolObservation" }
+        },
+        "uncertainty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["overall", "sources"],
+          "properties": {
+            "overall": { "type": "number", "minimum": 0, "maximum": 1 },
+            "sources": { "$ref": "#/$defs/stringList" }
+          }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "expected_effect",
+        "confidence",
+        "supporting_evidence",
+        "conflicting_evidence",
+        "suggested_edit_strategy",
+        "status"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1 },
+        "expected_effect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_property", "secondary_properties"],
+          "properties": {
+            "target_property": { "type": "number" },
+            "secondary_properties": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            }
+          }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "supporting_evidence": { "$ref": "#/$defs/stringList" },
+        "conflicting_evidence": { "$ref": "#/$defs/stringList" },
+        "suggested_edit_strategy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["regions", "edit_types", "property_direction"],
+          "properties": {
+            "regions": { "type": "array", "items": true },
+            "edit_types": { "$ref": "#/$defs/stringList" },
+            "property_direction": {
+              "type": "object",
+              "additionalProperties": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "status": {
+          "enum": ["active", "supported", "partially_rejected", "rejected", "uncertain"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-agent planner output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "diagnosis",
+    "reason",
+    "active_hypothesis_id",
+    "new_hypothesis",
+    "information_need",
+    "tools_to_call",
+    "hypothesis_update",
+    "edit_strategy",
+    "generation_budget",
+    "selection_policy"
+  ],
+  "properties": {
+    "action": {
+      "enum": ["ANALYZE", "REANALYZE", "GENERATE", "REFINE", "DIVERSIFY", "VERIFY", "STOP"]
+    },
+    "diagnosis": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string", "minLength": 1 },
+    "active_hypothesis_id": { "type": ["string", "null"], "minLength": 1 },
+    "new_hypothesis": { "type": ["string", "null"], "minLength": 1 },
+    "information_need": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tools_to_call": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/toolRequest" }
+    },
+    "hypothesis_update": { "$ref": "#/$defs/hypothesisUpdate" },
+    "edit_strategy": { "$ref": "#/$defs/editStrategy" },
+    "generation_budget": { "type": "integer", "minimum": 0 },
+    "selection_policy": { "$ref": "#/$defs/selectionPolicy" }
+  },
+  "$defs": {
+    "toolRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "purpose", "arguments"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "arguments": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "hypothesisUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "hypothesis_id", "rationale", "requested_status"],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "kind": { "const": "NONE" } },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": { "requested_status": { "type": "null" } }
+          }
+        }
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "NONE",
+            "CREATE",
+            "SUPPORT",
+            "PARTIALLY_REJECT",
+            "REVISE",
+            "REJECT",
+            "EXPLORE_ALTERNATIVE"
+          ]
+        },
+        "hypothesis_id": { "type": ["string", "null"], "minLength": 1 },
+        "rationale": { "type": "string", "minLength": 1 },
+        "requested_status": {
+          "type": ["string", "null"],
+          "enum": ["active", "supported", "partially_rejected", "rejected", "uncertain", null]
+        }
+      }
+    },
+    "editStrategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_candidate_id",
+        "regions",
+        "edit_types",
+        "property_direction",
+        "preserve_patterns",
+        "avoid_patterns",
+        "explore",
+        "exclude_regions",
+        "protected_positions"
+      ],
+      "properties": {
+        "source_candidate_id": { "type": ["string", "null"], "minLength": 1 },
+        "regions": { "type": "array", "items": true },
+        "exclude_regions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "protected_positions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "edit_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "property_direction": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "preserve_patterns": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "explore": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "avoid_patterns": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "selectionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_qualified_candidates",
+        "diversity_threshold",
+        "max_uncertainty",
+        "require_constraint_pass",
+        "criteria"
+      ],
+      "properties": {
+        "min_qualified_candidates": { "type": "integer", "minimum": 1 },
+        "diversity_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_uncertainty": { "type": "number", "minimum": 0, "maximum": 1 },
+        "require_constraint_pass": { "type": "boolean" },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence_sufficient",
+            "quantity_sufficient",
+            "diversity_sufficient",
+            "uncertainty_acceptable",
+            "progressing"
+          ],
+          "properties": {
+            "evidence_sufficient": { "type": "boolean" },
+            "quantity_sufficient": { "type": "boolean" },
+            "diversity_sufficient": { "type": "boolean" },
+            "uncertainty_acceptable": { "type": "boolean" },
+            "progressing": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

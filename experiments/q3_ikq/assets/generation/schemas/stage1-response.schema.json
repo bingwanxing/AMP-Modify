@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 1 type task plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tasks"],
+  "properties": {
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["modification_type", "candidate_quota"],
+        "properties": {
+          "modification_type": {
+            "enum": [
+              "C_TERMINAL_AMIDATION",
+              "N_TERMINAL_ACETYLATION",
+              "D_AMINO_ACID_SUBSTITUTION",
+              "LIPIDATION",
+              "DISULFIDE_BOND",
+              "HEAD_TO_TAIL_CYCLIZATION",
+              "LACTAM_BRIDGE",
+              "N_METHYLATION",
+              "ORNITHINE",
+              "D_ORNITHINE",
+              "DIAMINOBUTYRIC_ACID",
+              "D_DIAMINOBUTYRIC_ACID",
+              "DIAMINOPROPIONIC_ACID",
+              "NORLEUCINE",
+              "HYDROCARBON_STAPLE",
+              "NONCANONICAL_RESIDUE_SUBSTITUTION",
+              "PEGYLATION",
+              "GLYCOSYLATION",
+              "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+              "BRANCHED_LIPIDATION"
+            ]
+          },
+          "candidate_quota": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      }
+    }
+  }
+}

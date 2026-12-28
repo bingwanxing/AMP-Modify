@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lactam bridge Stage 2 response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["instructions"],
+  "properties": {
+    "instructions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "supporting_evidence_ids", "selection_basis"],
+        "properties": {
+          "operation": { "$ref": "../operation.schema.json#/$defs/lactamBridge" },
+          "supporting_evidence_ids": { "$ref": "selection-fields.schema.json#/$defs/supportingEvidenceIds" },
+          "selection_basis": { "$ref": "selection-fields.schema.json#/$defs/selectionBasis" }
+        }
+      }
+    }
+  }
+}

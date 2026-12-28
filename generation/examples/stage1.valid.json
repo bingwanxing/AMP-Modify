@@ -1,0 +1,84 @@
+{
+  "tasks": [
+    {
+      "modification_type": "C_TERMINAL_AMIDATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "N_TERMINAL_ACETYLATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "D_AMINO_ACID_SUBSTITUTION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "LIPIDATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "DISULFIDE_BOND",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "HEAD_TO_TAIL_CYCLIZATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "LACTAM_BRIDGE",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "N_METHYLATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "ORNITHINE",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "D_ORNITHINE",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "DIAMINOBUTYRIC_ACID",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "D_DIAMINOBUTYRIC_ACID",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "DIAMINOPROPIONIC_ACID",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "NORLEUCINE",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "HYDROCARBON_STAPLE",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "NONCANONICAL_RESIDUE_SUBSTITUTION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "PEGYLATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "GLYCOSYLATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+      "candidate_quota": 1
+    },
+    {
+      "modification_type": "BRANCHED_LIPIDATION",
+      "candidate_quota": 1
+    }
+  ]
+}

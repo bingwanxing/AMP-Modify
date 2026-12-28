@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLM reasoner output for the single-agent planner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "diagnosis",
+    "reason",
+    "active_hypothesis_id",
+    "new_hypothesis",
+    "information_need",
+    "tools_to_call",
+    "hypothesis_update",
+    "edit_strategy",
+    "generation_budget"
+  ],
+  "properties": {
+    "action": {
+      "enum": ["ANALYZE", "REANALYZE", "GENERATE", "REFINE", "DIVERSIFY", "VERIFY", "STOP"]
+    },
+    "diagnosis": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string", "minLength": 1 },
+    "active_hypothesis_id": { "type": ["string", "null"], "minLength": 1 },
+    "new_hypothesis": { "type": ["string", "null"], "minLength": 1 },
+    "information_need": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tools_to_call": {
+      "type": "array",
+      "items": { "$ref": "planner-output.schema.json#/$defs/toolRequest" }
+    },
+    "hypothesis_update": {
+      "$ref": "planner-output.schema.json#/$defs/hypothesisUpdate"
+    },
+    "edit_strategy": {
+      "$ref": "planner-output.schema.json#/$defs/editStrategy"
+    },
+    "generation_budget": { "type": "integer", "minimum": 0 }
+  }
+}

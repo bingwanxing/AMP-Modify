@@ -1,0 +1,119 @@
+{
+  "candidates": {
+    "candidates": []
+  },
+  "evidence": {
+    "baseline_features": {
+      "hydrophobicity": 0.58,
+      "net_charge": 4.0,
+      "target_score": 0.61
+    },
+    "knowledge_evidence": [
+      {
+        "claim": "Moderate membrane-interaction changes may improve antimicrobial activity.",
+        "confidence": 0.68,
+        "id": "E_KNOWLEDGE_1",
+        "source": "matched_pair_knowledge_v1",
+        "support": "support"
+      }
+    ],
+    "sequence_annotations": [],
+    "tool_observations": [],
+    "uncertainty": {
+      "overall": 0.35,
+      "sources": [
+        "structure-related effect"
+      ]
+    }
+  },
+  "hypotheses": [
+    {
+      "confidence": 0.67,
+      "conflicting_evidence": [],
+      "expected_effect": {
+        "secondary_properties": {
+          "hemolysis": 0.0
+        },
+        "target_property": 0.1
+      },
+      "id": "H1",
+      "statement": "A limited physicochemical adjustment may improve activity while retaining hemolytic safety.",
+      "status": "active",
+      "suggested_edit_strategy": {
+        "edit_types": [
+          "ALL_EXECUTABLE_MODIFICATIONS"
+        ],
+        "property_direction": {
+          "antimicrobial_activity": "improve",
+          "hemolysis": "maintain"
+        },
+        "regions": [
+          "C_TERMINAL_HALF"
+        ]
+      },
+      "supporting_evidence": [
+        "E_KNOWLEDGE_1"
+      ]
+    }
+  ],
+  "memory": {
+    "decision_history": [],
+    "failed_patterns": [],
+    "rejected_hypotheses": [],
+    "successful_patterns": [],
+    "tool_history": []
+  },
+  "schema_version": "1.3",
+  "search": {
+    "budget": {
+      "max_iterations": 10,
+      "remaining_iterations": 9,
+      "tool_calls_remaining": 47
+    },
+    "candidate_statistics": {
+      "best_objective_delta": 0.0,
+      "diversity": 0.0,
+      "mean_top_k_score": 0.0,
+      "num_generated": 0,
+      "num_qualified": 0,
+      "num_valid": 0,
+      "uncertainty": 1.0
+    },
+    "iteration": 1,
+    "progress": {
+      "improvement_from_last_round": 0.0,
+      "stagnation_rounds": 0
+    }
+  },
+  "task": {
+    "target_family": "Staphylococcaceae",
+    "generation_requirement": {
+      "desired_candidates": 10,
+      "min_candidates": 5
+    },
+    "hard_constraints": {
+      "allowed_edit_types": [
+        "ALL_EXECUTABLE_MODIFICATIONS"
+      ],
+      "forbidden_residues": [],
+      "length_range": [
+        13,
+        13
+      ],
+      "max_edits": 3
+    },
+    "objective": {
+      "direction": "improve",
+      "property": "antimicrobial_activity",
+      "target_delta": null
+    },
+    "secondary_objectives": [
+      {
+        "direction": "maintain",
+        "property": "hemolysis",
+        "weight": 1.0
+      }
+    ],
+    "source_sequence": "KWLKKLAGVAKAL"
+  }
+}

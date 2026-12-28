@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "supportingEvidenceIds": {
+      "type": "array",
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EV_[0-9a-f]{24}$"
+      }
+    },
+    "selectionBasis": {
+      "enum": [
+        "MATCHED_PAIR_AND_FEATURES",
+        "MATCHED_PAIR_ONLY",
+        "FEATURES_ONLY",
+        "RULES_ONLY_NO_EVIDENCE"
+      ]
+    }
+  }
+}

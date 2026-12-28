@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMP modification operation",
+  "oneOf": [
+    { "$ref": "#/$defs/cTerminalAmidation" },
+    { "$ref": "#/$defs/nTerminalAcetylation" },
+    { "$ref": "#/$defs/dAminoAcidSubstitution" },
+    { "$ref": "#/$defs/lipidation" },
+    { "$ref": "#/$defs/disulfideBond" },
+    { "$ref": "#/$defs/headToTailCyclization" },
+    { "$ref": "#/$defs/lactamBridge" },
+    { "$ref": "#/$defs/nMethylation" },
+    { "$ref": "#/$defs/ornithine" },
+    { "$ref": "#/$defs/dOrnithine" },
+    { "$ref": "#/$defs/diaminobutyricAcid" },
+    { "$ref": "#/$defs/dDiaminobutyricAcid" },
+    { "$ref": "#/$defs/diaminopropionicAcid" },
+    { "$ref": "#/$defs/norleucine" },
+    { "$ref": "#/$defs/hydrocarbonStaple" },
+    { "$ref": "#/$defs/noncanonicalResidueSubstitution" },
+    { "$ref": "#/$defs/pegylation" },
+    { "$ref": "#/$defs/glycosylation" },
+    { "$ref": "#/$defs/glutamateSidechainCyclization" },
+    { "$ref": "#/$defs/branchedLipidation" }
+  ],
+  "$defs": {
+    "position": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "cTerminalAmidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "C_TERMINAL_AMIDATION" }
+      }
+    },
+    "nTerminalAcetylation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "N_TERMINAL_ACETYLATION" }
+      }
+    },
+    "dAminoAcidSubstitution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "positions"],
+      "properties": {
+        "type": { "const": "D_AMINO_ACID_SUBSTITUTION" },
+        "positions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/position" }
+        }
+      }
+    },
+    "nTerminusAttachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "const": "N_TERMINUS" }
+      }
+    },
+    "lysSidechainAttachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "position"],
+      "properties": {
+        "kind": { "const": "LYS_SIDECHAIN" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "attachmentSite": {
+      "oneOf": [
+        { "$ref": "#/$defs/nTerminusAttachment" },
+        { "$ref": "#/$defs/lysSidechainAttachment" }
+      ]
+    },
+    "lipidId": {
+      "enum": [
+        "OCTANOYL_C8",
+        "DECANOYL_C10",
+        "DODECANOYL_C12",
+        "TETRADECANOYL_C14",
+        "HEXADECANOYL_C16"
+      ]
+    },
+    "lipidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "attachment_site", "lipid_id"],
+      "properties": {
+        "type": { "const": "LIPIDATION" },
+        "attachment_site": { "$ref": "#/$defs/attachmentSite" },
+        "lipid_id": { "$ref": "#/$defs/lipidId" }
+      }
+    },
+    "disulfideBond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "cysteine_positions"],
+      "properties": {
+        "type": { "const": "DISULFIDE_BOND" },
+        "cysteine_positions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/position" }
+        }
+      }
+    },
+    "headToTailCyclization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "HEAD_TO_TAIL_CYCLIZATION" }
+      }
+    },
+    "lactamBridge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "amine_position", "carboxyl_position"],
+      "properties": {
+        "type": { "const": "LACTAM_BRIDGE" },
+        "amine_position": { "$ref": "#/$defs/position" },
+        "carboxyl_position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "nMethylation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "N_METHYLATION" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "ornithine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "ORNITHINE" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "dOrnithine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "D_ORNITHINE" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "diaminobutyricAcid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "DIAMINOBUTYRIC_ACID" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "dDiaminobutyricAcid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "D_DIAMINOBUTYRIC_ACID" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "diaminopropionicAcid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "DIAMINOPROPIONIC_ACID" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "norleucine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position"],
+      "properties": {
+        "type": { "const": "NORLEUCINE" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "hydrocarbonStaple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "positions", "staple_id"],
+      "properties": {
+        "type": { "const": "HYDROCARBON_STAPLE" },
+        "positions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/position" }
+        },
+        "staple_id": { "const": "S5_I_I4" }
+      }
+    },
+    "noncanonicalResidueSubstitution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "position", "residue_id"],
+      "properties": {
+        "type": { "const": "NONCANONICAL_RESIDUE_SUBSTITUTION" },
+        "position": { "$ref": "#/$defs/position" },
+        "residue_id": { "const": "AHX" }
+      }
+    },
+    "pegylation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "attachment_site", "peg_id"],
+      "properties": {
+        "type": { "const": "PEGYLATION" },
+        "attachment_site": { "$ref": "#/$defs/nTerminusAttachment" },
+        "peg_id": { "const": "MPEG6_ACETYL" }
+      }
+    },
+    "glycosylation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "glycan_id"],
+      "properties": {
+        "type": { "const": "GLYCOSYLATION" },
+        "glycan_id": { "const": "N_TERMINAL_THR_O_GLCNAC" }
+      }
+    },
+    "glutamateSidechainCyclization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "template_id"],
+      "properties": {
+        "type": { "const": "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION" },
+        "template_id": { "const": "C_TERMINAL_GLU_SIDECHAIN_TO_N_TERMINUS" }
+      }
+    },
+    "branchedLipidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "attachment_site", "scaffold_id", "lipid_id"],
+      "properties": {
+        "type": { "const": "BRANCHED_LIPIDATION" },
+        "attachment_site": { "$ref": "#/$defs/nTerminusAttachment" },
+        "scaffold_id": { "const": "LYS_BIS_ACYL" },
+        "lipid_id": { "const": "OCTANOYL_C8" }
+      }
+    }
+  }
+}

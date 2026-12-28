@@ -1,0 +1,21 @@
+{
+  "parent_sequence": "ACKLMECK",
+  "protected_positions": [1],
+  "candidate_budget": 20,
+  "design_objective": {
+    "target_family": "STAPHYLOCOCCACEAE",
+    "relative_to": "PARENT",
+    "objectives": [
+      {
+        "property": "ANTIMICROBIAL_ACTIVITY",
+        "desired_trend": "IMPROVE",
+        "priority": 1
+      },
+      {
+        "property": "HEMOLYTIC_SAFETY",
+        "desired_trend": "PRESERVE_OR_IMPROVE",
+        "priority": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "registry_name": "amp_modification_generation_rules",
+  "schema_version": "1.4",
+  "rule_version": "1.4.2",
+  "sequence": {
+    "allowed_residues": [
+      "A",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "V",
+      "W",
+      "Y"
+    ],
+    "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$",
+    "min_length": 5,
+    "max_length": 100,
+    "position_index_base": 1,
+    "input_topology": "LINEAR",
+    "n_terminus_state": "FREE",
+    "c_terminus_state": "FREE"
+  },
+  "generation": {
+    "one_mechanism_per_candidate": true,
+    "default_candidate_budget": 20,
+    "max_candidate_budget": 50,
+    "per_type_candidate_cap": 8,
+    "max_parallel_stage2": 4,
+    "max_retries_after_initial": 2,
+    "empty_allowed_modifications_policy": "REJECT",
+    "stage1_coverage_policy": "ALL_APPLICABLE_TYPES",
+    "stage1_remaining_budget_policy": "OBJECTIVE_WEIGHTED_FAIR_ALLOCATION",
+    "objective_priority_policy": "INVERSE_RANK"
+  },
+  "combination": {
+    "default_max_operations_per_candidate": 4,
+    "hard_max_operations_per_candidate": 8,
+    "default_max_candidates_per_parent_per_level": 100
+  },
+  "objective_relevance": {
+    "score_semantics": "MAGNITUDE_OF_INFLUENCE_NOT_EXPECTED_BENEFIT",
+    "ANTIMICROBIAL_ACTIVITY": {
+      "C_TERMINAL_AMIDATION": 2,
+      "N_TERMINAL_ACETYLATION": 1,
+      "D_AMINO_ACID_SUBSTITUTION": 2,
+      "LIPIDATION": 3,
+      "DISULFIDE_BOND": 2,
+      "HEAD_TO_TAIL_CYCLIZATION": 2,
+      "LACTAM_BRIDGE": 2,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 2,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 1,
+      "PEGYLATION": 2,
+      "GLYCOSYLATION": 2,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 2,
+      "BRANCHED_LIPIDATION": 3,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    },
+    "TARGET_SELECTIVITY": {
+      "C_TERMINAL_AMIDATION": 1,
+      "N_TERMINAL_ACETYLATION": 2,
+      "D_AMINO_ACID_SUBSTITUTION": 2,
+      "LIPIDATION": 3,
+      "DISULFIDE_BOND": 2,
+      "HEAD_TO_TAIL_CYCLIZATION": 2,
+      "LACTAM_BRIDGE": 2,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 2,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 1,
+      "PEGYLATION": 3,
+      "GLYCOSYLATION": 3,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 2,
+      "BRANCHED_LIPIDATION": 3,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    },
+    "HEMOLYTIC_SAFETY": {
+      "C_TERMINAL_AMIDATION": 1,
+      "N_TERMINAL_ACETYLATION": 2,
+      "D_AMINO_ACID_SUBSTITUTION": 1,
+      "LIPIDATION": 3,
+      "DISULFIDE_BOND": 2,
+      "HEAD_TO_TAIL_CYCLIZATION": 2,
+      "LACTAM_BRIDGE": 2,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 2,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 2,
+      "PEGYLATION": 3,
+      "GLYCOSYLATION": 3,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 2,
+      "BRANCHED_LIPIDATION": 3,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    },
+    "HOST_CELL_SAFETY": {
+      "C_TERMINAL_AMIDATION": 1,
+      "N_TERMINAL_ACETYLATION": 2,
+      "D_AMINO_ACID_SUBSTITUTION": 1,
+      "LIPIDATION": 3,
+      "DISULFIDE_BOND": 2,
+      "HEAD_TO_TAIL_CYCLIZATION": 2,
+      "LACTAM_BRIDGE": 2,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 2,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 2,
+      "PEGYLATION": 3,
+      "GLYCOSYLATION": 3,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 2,
+      "BRANCHED_LIPIDATION": 3,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    },
+    "PROTEASE_STABILITY": {
+      "C_TERMINAL_AMIDATION": 2,
+      "N_TERMINAL_ACETYLATION": 2,
+      "D_AMINO_ACID_SUBSTITUTION": 3,
+      "LIPIDATION": 1,
+      "DISULFIDE_BOND": 3,
+      "HEAD_TO_TAIL_CYCLIZATION": 3,
+      "LACTAM_BRIDGE": 3,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 3,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 2,
+      "PEGYLATION": 2,
+      "GLYCOSYLATION": 2,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 3,
+      "BRANCHED_LIPIDATION": 1,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    },
+    "SOLUBILITY": {
+      "C_TERMINAL_AMIDATION": 1,
+      "N_TERMINAL_ACETYLATION": 2,
+      "D_AMINO_ACID_SUBSTITUTION": 1,
+      "LIPIDATION": 3,
+      "DISULFIDE_BOND": 1,
+      "HEAD_TO_TAIL_CYCLIZATION": 1,
+      "LACTAM_BRIDGE": 2,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 1,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 1,
+      "PEGYLATION": 3,
+      "GLYCOSYLATION": 3,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 1,
+      "BRANCHED_LIPIDATION": 3,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    },
+    "AGGREGATION_RESISTANCE": {
+      "C_TERMINAL_AMIDATION": 1,
+      "N_TERMINAL_ACETYLATION": 2,
+      "D_AMINO_ACID_SUBSTITUTION": 1,
+      "LIPIDATION": 3,
+      "DISULFIDE_BOND": 2,
+      "HEAD_TO_TAIL_CYCLIZATION": 2,
+      "LACTAM_BRIDGE": 2,
+      "N_METHYLATION": 1,
+      "ORNITHINE": 1,
+      "D_ORNITHINE": 1,
+      "DIAMINOBUTYRIC_ACID": 1,
+      "D_DIAMINOBUTYRIC_ACID": 1,
+      "DIAMINOPROPIONIC_ACID": 1,
+      "NORLEUCINE": 1,
+      "HYDROCARBON_STAPLE": 2,
+      "NONCANONICAL_RESIDUE_SUBSTITUTION": 1,
+      "PEGYLATION": 3,
+      "GLYCOSYLATION": 3,
+      "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": 2,
+      "BRANCHED_LIPIDATION": 3,
+      "CANONICAL_RESIDUE_SUBSTITUTION": 1
+    }
+  },
+  "modifications": {
+    "C_TERMINAL_AMIDATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/cTerminalAmidation",
+      "requires_free_c_terminus": true,
+      "product_group": "PRIMARY_AMIDE"
+    },
+    "N_TERMINAL_ACETYLATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/nTerminalAcetylation",
+      "requires_free_n_terminus": true,
+      "acyl_group": "ACETYL",
+      "bond_type": "AMIDE"
+    },
+    "D_AMINO_ACID_SUBSTITUTION": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/dAminoAcidSubstitution",
+      "forbidden_residues": [
+        "G"
+      ],
+      "min_positions": 1,
+      "max_positions": 2,
+      "respect_protected_positions": true,
+      "stereochemistry_policy": "FULL_D_RESIDUE_TEMPLATE",
+      "multi_stereocenter_residues": [
+        "I",
+        "T"
+      ]
+    },
+    "LIPIDATION": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/lipidation",
+      "attachment_site_kinds": [
+        "N_TERMINUS",
+        "LYS_SIDECHAIN"
+      ],
+      "sidechain_residue": "K",
+      "lipid_ids": [
+        "OCTANOYL_C8",
+        "DECANOYL_C10",
+        "DODECANOYL_C12",
+        "TETRADECANOYL_C14",
+        "HEXADECANOYL_C16"
+      ],
+      "bond_type": "AMIDE",
+      "max_lipids_per_candidate": 1,
+      "respect_protected_positions": true
+    },
+    "DISULFIDE_BOND": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/disulfideBond",
+      "endpoint_residue": "C",
+      "bond_type": "DISULFIDE",
+      "intramolecular_only": true,
+      "bridges_per_candidate": 1,
+      "respect_protected_positions": true
+    },
+    "HEAD_TO_TAIL_CYCLIZATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/headToTailCyclization",
+      "min_length": 5,
+      "max_length": 100,
+      "requires_free_n_terminus": true,
+      "requires_free_c_terminus": true,
+      "bond_type": "AMIDE",
+      "respect_protected_positions": false
+    },
+    "LACTAM_BRIDGE": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/lactamBridge",
+      "amine_residues": [
+        "K"
+      ],
+      "carboxyl_residues": [
+        "D",
+        "E"
+      ],
+      "min_sequence_span": 3,
+      "max_sequence_span": 7,
+      "bond_type": "AMIDE",
+      "bridges_per_candidate": 1,
+      "respect_protected_positions": true
+    },
+    "N_METHYLATION": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/nMethylation",
+      "minimum_position": 2,
+      "forbidden_residues": [
+        "P"
+      ],
+      "max_positions": 1,
+      "respect_protected_positions": true,
+      "evidence_confidence": "LOW"
+    },
+    "ORNITHINE": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/ornithine",
+      "source_residue": "K",
+      "product_residue": "ORN",
+      "product_stereochemistry": "L",
+      "max_positions": 1,
+      "respect_protected_positions": true
+    },
+    "D_ORNITHINE": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/dOrnithine",
+      "source_residue": "K",
+      "product_residue": "D_ORN",
+      "product_stereochemistry": "D",
+      "max_positions": 1,
+      "respect_protected_positions": true
+    },
+    "DIAMINOBUTYRIC_ACID": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/diaminobutyricAcid",
+      "source_residue": "K",
+      "product_residue": "DAB",
+      "product_stereochemistry": "L",
+      "max_positions": 1,
+      "respect_protected_positions": true
+    },
+    "D_DIAMINOBUTYRIC_ACID": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/dDiaminobutyricAcid",
+      "source_residue": "K",
+      "product_residue": "D_DAB",
+      "product_stereochemistry": "D",
+      "max_positions": 1,
+      "respect_protected_positions": true
+    },
+    "DIAMINOPROPIONIC_ACID": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/diaminopropionicAcid",
+      "source_residue": "K",
+      "product_residue": "DAP",
+      "product_stereochemistry": "L",
+      "max_positions": 1,
+      "respect_protected_positions": true
+    },
+    "NORLEUCINE": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/norleucine",
+      "source_residue": "M",
+      "product_residue": "NLE",
+      "product_stereochemistry": "L",
+      "max_positions": 1,
+      "respect_protected_positions": true
+    },
+    "HYDROCARBON_STAPLE": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/hydrocarbonStaple",
+      "staple_ids": [
+        "S5_I_I4"
+      ],
+      "sequence_span": 4,
+      "forbidden_residues": [
+        "G",
+        "P"
+      ],
+      "respect_protected_positions": true
+    },
+    "NONCANONICAL_RESIDUE_SUBSTITUTION": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 8,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/noncanonicalResidueSubstitution",
+      "residue_ids": [
+        "AHX"
+      ],
+      "source_residues": [
+        "L"
+      ],
+      "respect_protected_positions": true
+    },
+    "PEGYLATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/pegylation",
+      "peg_ids": [
+        "MPEG6_ACETYL"
+      ],
+      "requires_free_n_terminus": true
+    },
+    "GLYCOSYLATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/glycosylation",
+      "glycan_ids": [
+        "N_TERMINAL_THR_O_GLCNAC"
+      ],
+      "requires_free_n_terminus": true
+    },
+    "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/glutamateSidechainCyclization",
+      "template_ids": [
+        "C_TERMINAL_GLU_SIDECHAIN_TO_N_TERMINUS"
+      ],
+      "requires_free_n_terminus": true,
+      "minimum_parent_length": 5
+    },
+    "BRANCHED_LIPIDATION": {
+      "enabled": true,
+      "deterministic": true,
+      "candidate_cap": 1,
+      "max_instances_per_candidate": 1,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/branchedLipidation",
+      "scaffold_ids": [
+        "LYS_BIS_ACYL"
+      ],
+      "lipid_ids": [
+        "OCTANOYL_C8"
+      ],
+      "requires_free_n_terminus": true
+    },
+    "CANONICAL_RESIDUE_SUBSTITUTION": {
+      "enabled": true,
+      "deterministic": false,
+      "candidate_cap": 8,
+      "max_instances_per_candidate": 2,
+      "operation_ref": "../schemas/operation.schema.json#/$defs/canonicalResidueSubstitution",
+      "residue_ids": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "K",
+        "L",
+        "M",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "V",
+        "W",
+        "Y"
+      ],
+      "source_residues": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "K",
+        "L",
+        "M",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "V",
+        "W",
+        "Y"
+      ],
+      "respect_protected_positions": true
+    }
+  }
+}

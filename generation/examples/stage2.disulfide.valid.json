@@ -1,0 +1,12 @@
+{
+  "instructions": [
+    {
+      "operation": {
+        "type": "DISULFIDE_BOND",
+        "cysteine_positions": [7, 2]
+      },
+      "supporting_evidence_ids": [],
+      "selection_basis": "RULES_ONLY_NO_EVIDENCE"
+    }
+  ]
+}

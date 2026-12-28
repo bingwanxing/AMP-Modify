@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMP candidate screening tool request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "input_path",
+    "target_family_head",
+    "output_path",
+    "top_k",
+    "include_structure_duplicates"
+  ],
+  "properties": {
+    "input_path": { "type": "string", "minLength": 1 },
+    "target_family_head": {
+      "enum": [
+        "Enterobacteriaceae",
+        "Pseudomonadaceae",
+        "Staphylococcaceae",
+        "Enterococcaceae",
+        "other Gram-negative",
+        "other Gram-positive",
+        "fungi"
+      ]
+    },
+    "output_path": { "type": ["string", "null"], "minLength": 1 },
+    "top_k": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "include_structure_duplicates": { "type": "boolean" }
+  }
+}

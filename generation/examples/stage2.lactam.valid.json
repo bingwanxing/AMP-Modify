@@ -1,0 +1,13 @@
+{
+  "instructions": [
+    {
+      "operation": {
+        "type": "LACTAM_BRIDGE",
+        "amine_position": 3,
+        "carboxyl_position": 6
+      },
+      "supporting_evidence_ids": [],
+      "selection_basis": "RULES_ONLY_NO_EVIDENCE"
+    }
+  ]
+}

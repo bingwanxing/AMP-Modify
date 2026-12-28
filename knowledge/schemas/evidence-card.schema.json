@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matched-pair evidence card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "chemical_pair_id",
+    "parent_sequence",
+    "operation",
+    "modification_type",
+    "target_family",
+    "effect",
+    "evidence_quality",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "evidence_id": { "type": "string", "pattern": "^EV_[0-9a-f]{24}$" },
+    "chemical_pair_id": { "type": "string", "pattern": "^PAIR_[0-9a-f]{32}$" },
+    "parent_sequence": {
+      "type": "string",
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{5,100}$"
+    },
+    "operation": { "$ref": "../../generation/schemas/operation.schema.json" },
+    "modification_type": { "type": "string", "minLength": 1 },
+    "target_family": { "type": "string", "minLength": 1 },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "median_delta_log2_mic",
+        "minimum_delta_log2_mic",
+        "maximum_delta_log2_mic",
+        "observation_count",
+        "direction_consistency"
+      ],
+      "properties": {
+        "label": { "enum": ["IMPROVE", "NEUTRAL", "WORSEN"] },
+        "median_delta_log2_mic": { "type": "number" },
+        "minimum_delta_log2_mic": { "type": "number" },
+        "maximum_delta_log2_mic": { "type": "number" },
+        "observation_count": { "type": "integer", "minimum": 1 },
+        "direction_consistency": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "evidence_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pair_quality", "confidence", "assay_comparability"],
+      "properties": {
+        "pair_quality": { "type": "string", "minLength": 1 },
+        "confidence": { "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "assay_comparability": { "enum": ["EXACT", "NEAR", "WEAK"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_collection",
+        "source_reference_id",
+        "evaluation_role",
+        "knowledge_version"
+      ],
+      "properties": {
+        "source_collection": { "enum": ["dbaasp", "supplement_literature"] },
+        "source_reference_id": { "type": "string", "minLength": 1 },
+        "evaluation_role": { "type": "string", "minLength": 1 },
+        "knowledge_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

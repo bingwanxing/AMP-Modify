@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMP candidate screening report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "generated_at_utc",
+    "source",
+    "target_family_head",
+    "model",
+    "summary",
+    "skipped_candidates",
+    "candidates"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "status": { "const": "SUCCESS" },
+    "generated_at_utc": { "type": "string" },
+    "source": { "type": "object" },
+    "target_family_head": { "type": "string" },
+    "model": { "type": "object" },
+    "summary": { "type": "object" },
+    "skipped_candidates": { "type": "array", "items": { "type": "object" } },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "isomeric_smiles",
+          "structure_key",
+          "structure_status",
+          "activity",
+          "effect",
+          "jury",
+          "support",
+          "safety",
+          "guidance"
+        ],
+        "properties": {
+          "candidate_id": { "type": "string", "minLength": 1 },
+          "isomeric_smiles": { "type": "string", "minLength": 1 },
+          "structure_key": { "type": "string", "minLength": 64, "maxLength": 64 },
+          "structure_status": { "const": "SUCCESS" },
+          "activity": { "type": "object" },
+          "effect": { "type": "object" },
+          "jury": { "type": "object" },
+          "support": { "type": "object" },
+          "safety": { "type": "object" },
+          "guidance": { "type": "object" }
+        }
+      }
+    }
+  }
+}

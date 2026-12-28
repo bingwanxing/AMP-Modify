@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "score_weights": {
+    "evidence_quality": 1.5,
+    "assay_comparability": 0.5,
+    "target_family_match": 1.5,
+    "sequence_similarity": 2.0,
+    "local_site_similarity": 0.75,
+    "length_proximity": 0.25,
+    "charge_proximity": 0.25,
+    "hydropathy_proximity": 0.25,
+    "effect_consistency": 0.5
+  },
+  "evidence_quality_scores": {
+    "A": 1.0,
+    "B": 0.5,
+    "C": 0.0
+  },
+  "assay_comparability_scores": {
+    "EXACT": 1.0,
+    "NEAR": 0.5,
+    "WEAK": 0.0
+  },
+  "selection": {
+    "max_examples": 6,
+    "max_per_effect": 2,
+    "max_per_source_reference": 2
+  }
+}

@@ -1,0 +1,10 @@
+# Scientific runtime and verification tools; ML inference pins are shared below.
+-r requirements-filtering.txt
+pytest>=8,<9
+pandas>=2.2,<3
+scipy>=1.14,<2
+scikit-learn>=1.5,<2
+openpyxl>=3.1,<4
+pyarrow>=18,<27
+matplotlib>=3.9,<4
+PyYAML>=6,<7

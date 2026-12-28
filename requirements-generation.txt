@@ -1,0 +1,2 @@
+# No mandatory third-party runtime dependencies.
+# If the official OpenAI SDK is installed, the client uses it automatically.

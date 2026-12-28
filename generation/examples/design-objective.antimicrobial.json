@@ -1,0 +1,16 @@
+{
+  "target_family": "STAPHYLOCOCCACEAE",
+  "relative_to": "PARENT",
+  "objectives": [
+    {
+      "property": "ANTIMICROBIAL_ACTIVITY",
+      "desired_trend": "IMPROVE",
+      "priority": 1
+    },
+    {
+      "property": "HEMOLYTIC_SAFETY",
+      "desired_trend": "PRESERVE_OR_IMPROVE",
+      "priority": 2
+    }
+  ]
+}

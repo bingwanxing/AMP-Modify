@@ -1,0 +1,159 @@
+{
+  "taxonomy_version": "1.1",
+  "macro_categories": [
+    "TERMINAL_MODIFICATION",
+    "CHIRALITY_AND_RESIDUE",
+    "PENDANT_GROUP",
+    "TOPOLOGY",
+    "BACKBONE_AND_SCAFFOLD",
+    "UNKNOWN_OR_UNRESOLVED"
+  ],
+  "modifications": {
+    "C_TERMINAL_AMIDATION": {
+      "macro_category": "TERMINAL_MODIFICATION",
+      "normalized_name": "C_TERMINAL_AMIDATION",
+      "changes": ["charge", "mass"],
+      "position_scope": "C_TERMINUS",
+      "selected": true
+    },
+    "N_TERMINAL_ACETYLATION": {
+      "macro_category": "TERMINAL_MODIFICATION",
+      "normalized_name": "N_TERMINAL_ACETYLATION",
+      "changes": ["charge", "mass"],
+      "position_scope": "N_TERMINUS",
+      "selected": true
+    },
+    "D_AMINO_ACID_SUBSTITUTION": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "D_AMINO_ACID",
+      "changes": ["mass", "stereochemistry"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "LIPIDATION": {
+      "macro_category": "PENDANT_GROUP",
+      "normalized_name": "LIPIDATION",
+      "changes": ["charge", "mass"],
+      "position_scope": "SITE_DEPENDENT",
+      "selected": true
+    },
+    "DISULFIDE_BOND": {
+      "macro_category": "TOPOLOGY",
+      "normalized_name": "DISULFIDE_BOND",
+      "changes": ["mass", "topology"],
+      "position_scope": "MULTI_SITE",
+      "selected": true
+    },
+    "HEAD_TO_TAIL_CYCLIZATION": {
+      "macro_category": "TOPOLOGY",
+      "normalized_name": "HEAD_TO_TAIL_CYCLIZATION",
+      "changes": ["topology"],
+      "position_scope": "MULTI_SITE",
+      "selected": true
+    },
+    "LACTAM_BRIDGE": {
+      "macro_category": "TOPOLOGY",
+      "normalized_name": "LACTAM_BRIDGE",
+      "changes": ["charge", "mass", "topology"],
+      "position_scope": "MULTI_SITE",
+      "selected": true
+    },
+    "N_METHYLATION": {
+      "macro_category": "BACKBONE_AND_SCAFFOLD",
+      "normalized_name": "N_METHYLATION",
+      "changes": ["backbone", "mass"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "ORNITHINE": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "ORNITHINE",
+      "changes": ["mass"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "D_ORNITHINE": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "D_ORNITHINE",
+      "changes": ["mass", "stereochemistry"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "DIAMINOBUTYRIC_ACID": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "DIAMINOBUTYRIC_ACID",
+      "changes": ["mass"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "D_DIAMINOBUTYRIC_ACID": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "D_DIAMINOBUTYRIC_ACID",
+      "changes": ["mass", "stereochemistry"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "DIAMINOPROPIONIC_ACID": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "DIAMINOPROPIONIC_ACID",
+      "changes": ["mass"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "NORLEUCINE": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "NORLEUCINE",
+      "changes": ["mass"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "HYDROCARBON_STAPLE": {
+      "macro_category": "TOPOLOGY",
+      "normalized_name": "HYDROCARBON_STAPLE",
+      "changes": ["backbone", "mass", "topology"],
+      "position_scope": "MULTI_SITE",
+      "selected": false
+    },
+    "NONCANONICAL_RESIDUE_SUBSTITUTION": {
+      "macro_category": "CHIRALITY_AND_RESIDUE",
+      "normalized_name": "X_RESIDUE_PLACEHOLDER",
+      "changes": ["backbone", "mass"],
+      "position_scope": "INTERNAL",
+      "selected": true
+    },
+    "PEGYLATION": {
+      "macro_category": "PENDANT_GROUP",
+      "normalized_name": "PEGYLATION",
+      "changes": ["charge", "mass"],
+      "position_scope": "N_TERMINUS",
+      "selected": true
+    },
+    "GLYCOSYLATION": {
+      "macro_category": "PENDANT_GROUP",
+      "normalized_name": "GLYCOSYLATION",
+      "changes": ["mass"],
+      "position_scope": "N_TERMINUS",
+      "selected": true
+    },
+    "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": {
+      "macro_category": "TOPOLOGY",
+      "normalized_name": "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+      "changes": ["backbone", "mass", "topology"],
+      "position_scope": "MULTI_SITE",
+      "selected": false
+    },
+    "BRANCHED_LIPIDATION": {
+      "macro_category": "PENDANT_GROUP",
+      "normalized_name": "LIPIDATION",
+      "changes": ["charge", "mass"],
+      "position_scope": "N_TERMINUS",
+      "selected": true
+    }
+  },
+  "unknown_subtype_policy": {
+    "allowed_statuses": ["SELECTED", "CUSTOM", "UNRESOLVED"],
+    "custom_requires": "STRUCTURED_CUSTOM_SPEC",
+    "unresolved_structure_status": "UNRESOLVED",
+    "model_input_policy": "MACRO_AND_CHANGE_FEATURES;OPTIONAL_SMILES"
+  }
+}

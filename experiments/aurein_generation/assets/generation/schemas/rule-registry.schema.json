@@ -1,0 +1,1023 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMP modification rule registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_name",
+    "schema_version",
+    "rule_version",
+    "sequence",
+    "generation",
+    "combination",
+    "objective_relevance",
+    "modifications"
+  ],
+  "properties": {
+    "registry_name": {
+      "const": "amp_modification_generation_rules"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "rule_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sequence": {
+      "$ref": "#/$defs/sequenceRules"
+    },
+    "generation": {
+      "$ref": "#/$defs/generationRules"
+    },
+    "combination": {
+      "$ref": "#/$defs/combinationRules"
+    },
+    "objective_relevance": {
+      "$ref": "#/$defs/objectiveRelevanceRules"
+    },
+    "modifications": {
+      "$ref": "#/$defs/modificationRules"
+    }
+  },
+  "$defs": {
+    "residueArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY]$"
+      }
+    },
+    "baseModification": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "deterministic",
+        "candidate_cap",
+        "max_instances_per_candidate",
+        "operation_ref"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "candidate_cap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "max_instances_per_candidate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "operation_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sequenceRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_residues",
+        "pattern",
+        "min_length",
+        "max_length",
+        "position_index_base",
+        "input_topology",
+        "n_terminus_state",
+        "c_terminus_state"
+      ],
+      "properties": {
+        "allowed_residues": {
+          "$ref": "#/$defs/residueArray"
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "min_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "position_index_base": {
+          "const": 1
+        },
+        "input_topology": {
+          "const": "LINEAR"
+        },
+        "n_terminus_state": {
+          "const": "FREE"
+        },
+        "c_terminus_state": {
+          "const": "FREE"
+        }
+      }
+    },
+    "generationRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "one_mechanism_per_candidate",
+        "default_candidate_budget",
+        "max_candidate_budget",
+        "per_type_candidate_cap",
+        "max_parallel_stage2",
+        "max_retries_after_initial",
+        "empty_allowed_modifications_policy",
+        "stage1_coverage_policy",
+        "stage1_remaining_budget_policy",
+        "objective_priority_policy"
+      ],
+      "properties": {
+        "one_mechanism_per_candidate": {
+          "const": true
+        },
+        "default_candidate_budget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_candidate_budget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "per_type_candidate_cap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "max_parallel_stage2": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_retries_after_initial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "empty_allowed_modifications_policy": {
+          "const": "REJECT"
+        },
+        "stage1_coverage_policy": {
+          "const": "ALL_APPLICABLE_TYPES"
+        },
+        "stage1_remaining_budget_policy": {
+          "const": "OBJECTIVE_WEIGHTED_FAIR_ALLOCATION"
+        },
+        "objective_priority_policy": {
+          "const": "INVERSE_RANK"
+        }
+      }
+    },
+    "combinationRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_max_operations_per_candidate",
+        "hard_max_operations_per_candidate",
+        "default_max_candidates_per_parent_per_level"
+      ],
+      "properties": {
+        "default_max_operations_per_candidate": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "hard_max_operations_per_candidate": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "default_max_candidates_per_parent_per_level": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "modificationScoreMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "C_TERMINAL_AMIDATION",
+        "N_TERMINAL_ACETYLATION",
+        "D_AMINO_ACID_SUBSTITUTION",
+        "LIPIDATION",
+        "DISULFIDE_BOND",
+        "HEAD_TO_TAIL_CYCLIZATION",
+        "LACTAM_BRIDGE",
+        "N_METHYLATION",
+        "ORNITHINE",
+        "D_ORNITHINE",
+        "DIAMINOBUTYRIC_ACID",
+        "D_DIAMINOBUTYRIC_ACID",
+        "DIAMINOPROPIONIC_ACID",
+        "NORLEUCINE",
+        "HYDROCARBON_STAPLE",
+        "NONCANONICAL_RESIDUE_SUBSTITUTION",
+        "PEGYLATION",
+        "GLYCOSYLATION",
+        "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+        "BRANCHED_LIPIDATION",
+        "CANONICAL_RESIDUE_SUBSTITUTION"
+      ],
+      "properties": {
+        "C_TERMINAL_AMIDATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "N_TERMINAL_ACETYLATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "D_AMINO_ACID_SUBSTITUTION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "LIPIDATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "DISULFIDE_BOND": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "HEAD_TO_TAIL_CYCLIZATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "LACTAM_BRIDGE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "N_METHYLATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "ORNITHINE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "D_ORNITHINE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "DIAMINOBUTYRIC_ACID": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "D_DIAMINOBUTYRIC_ACID": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "DIAMINOPROPIONIC_ACID": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "NORLEUCINE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "HYDROCARBON_STAPLE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "NONCANONICAL_RESIDUE_SUBSTITUTION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "PEGYLATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "GLYCOSYLATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "BRANCHED_LIPIDATION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "CANONICAL_RESIDUE_SUBSTITUTION": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      }
+    },
+    "objectiveRelevanceRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score_semantics",
+        "ANTIMICROBIAL_ACTIVITY",
+        "TARGET_SELECTIVITY",
+        "HEMOLYTIC_SAFETY",
+        "HOST_CELL_SAFETY",
+        "PROTEASE_STABILITY",
+        "SOLUBILITY",
+        "AGGREGATION_RESISTANCE"
+      ],
+      "properties": {
+        "score_semantics": {
+          "const": "MAGNITUDE_OF_INFLUENCE_NOT_EXPECTED_BENEFIT"
+        },
+        "ANTIMICROBIAL_ACTIVITY": {
+          "$ref": "#/$defs/modificationScoreMap"
+        },
+        "TARGET_SELECTIVITY": {
+          "$ref": "#/$defs/modificationScoreMap"
+        },
+        "HEMOLYTIC_SAFETY": {
+          "$ref": "#/$defs/modificationScoreMap"
+        },
+        "HOST_CELL_SAFETY": {
+          "$ref": "#/$defs/modificationScoreMap"
+        },
+        "PROTEASE_STABILITY": {
+          "$ref": "#/$defs/modificationScoreMap"
+        },
+        "SOLUBILITY": {
+          "$ref": "#/$defs/modificationScoreMap"
+        },
+        "AGGREGATION_RESISTANCE": {
+          "$ref": "#/$defs/modificationScoreMap"
+        }
+      }
+    },
+    "terminalAmidationRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "requires_free_c_terminus",
+            "product_group"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": true
+            },
+            "candidate_cap": {
+              "const": 1
+            },
+            "max_instances_per_candidate": {
+              "const": 1
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "requires_free_c_terminus": {
+              "const": true
+            },
+            "product_group": {
+              "const": "PRIMARY_AMIDE"
+            }
+          }
+        }
+      ]
+    },
+    "terminalAcetylationRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "requires_free_n_terminus",
+            "acyl_group",
+            "bond_type"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": true
+            },
+            "candidate_cap": {
+              "const": 1
+            },
+            "max_instances_per_candidate": {
+              "const": 1
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "requires_free_n_terminus": {
+              "const": true
+            },
+            "acyl_group": {
+              "const": "ACETYL"
+            },
+            "bond_type": {
+              "const": "AMIDE"
+            }
+          }
+        }
+      ]
+    },
+    "dAminoAcidRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "forbidden_residues",
+            "min_positions",
+            "max_positions",
+            "respect_protected_positions",
+            "stereochemistry_policy",
+            "multi_stereocenter_residues"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": false
+            },
+            "candidate_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "max_instances_per_candidate": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "forbidden_residues": {
+              "$ref": "#/$defs/residueArray"
+            },
+            "min_positions": {
+              "const": 1
+            },
+            "max_positions": {
+              "const": 2
+            },
+            "respect_protected_positions": {
+              "const": true
+            },
+            "stereochemistry_policy": {
+              "const": "FULL_D_RESIDUE_TEMPLATE"
+            },
+            "multi_stereocenter_residues": {
+              "$ref": "#/$defs/residueArray"
+            }
+          }
+        }
+      ]
+    },
+    "lipidationRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "attachment_site_kinds",
+            "sidechain_residue",
+            "lipid_ids",
+            "bond_type",
+            "max_lipids_per_candidate",
+            "respect_protected_positions"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": false
+            },
+            "candidate_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "max_instances_per_candidate": {
+              "const": 1
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "attachment_site_kinds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "N_TERMINUS",
+                  "LYS_SIDECHAIN"
+                ]
+              }
+            },
+            "sidechain_residue": {
+              "const": "K"
+            },
+            "lipid_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "bond_type": {
+              "const": "AMIDE"
+            },
+            "max_lipids_per_candidate": {
+              "const": 1
+            },
+            "respect_protected_positions": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "disulfideRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "endpoint_residue",
+            "bond_type",
+            "intramolecular_only",
+            "bridges_per_candidate",
+            "respect_protected_positions"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": false
+            },
+            "candidate_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "max_instances_per_candidate": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "endpoint_residue": {
+              "const": "C"
+            },
+            "bond_type": {
+              "const": "DISULFIDE"
+            },
+            "intramolecular_only": {
+              "const": true
+            },
+            "bridges_per_candidate": {
+              "const": 1
+            },
+            "respect_protected_positions": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "headToTailRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "min_length",
+            "max_length",
+            "requires_free_n_terminus",
+            "requires_free_c_terminus",
+            "bond_type",
+            "respect_protected_positions"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": true
+            },
+            "candidate_cap": {
+              "const": 1
+            },
+            "max_instances_per_candidate": {
+              "const": 1
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "min_length": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_length": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "requires_free_n_terminus": {
+              "const": true
+            },
+            "requires_free_c_terminus": {
+              "const": true
+            },
+            "bond_type": {
+              "const": "AMIDE"
+            },
+            "respect_protected_positions": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "lactamRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "amine_residues",
+            "carboxyl_residues",
+            "min_sequence_span",
+            "max_sequence_span",
+            "bond_type",
+            "bridges_per_candidate",
+            "respect_protected_positions"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": false
+            },
+            "candidate_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "max_instances_per_candidate": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "amine_residues": {
+              "$ref": "#/$defs/residueArray"
+            },
+            "carboxyl_residues": {
+              "$ref": "#/$defs/residueArray"
+            },
+            "min_sequence_span": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_sequence_span": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bond_type": {
+              "const": "AMIDE"
+            },
+            "bridges_per_candidate": {
+              "const": 1
+            },
+            "respect_protected_positions": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "nMethylationRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "minimum_position",
+            "forbidden_residues",
+            "max_positions",
+            "respect_protected_positions",
+            "evidence_confidence"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": false
+            },
+            "candidate_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "max_instances_per_candidate": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "minimum_position": {
+              "const": 2
+            },
+            "forbidden_residues": {
+              "$ref": "#/$defs/residueArray"
+            },
+            "max_positions": {
+              "const": 1
+            },
+            "respect_protected_positions": {
+              "const": true
+            },
+            "evidence_confidence": {
+              "const": "LOW"
+            }
+          }
+        }
+      ]
+    },
+    "residueReplacementRules": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModification"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "deterministic",
+            "candidate_cap",
+            "max_instances_per_candidate",
+            "operation_ref",
+            "source_residue",
+            "product_residue",
+            "product_stereochemistry",
+            "max_positions",
+            "respect_protected_positions"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "deterministic": {
+              "const": false
+            },
+            "candidate_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "max_instances_per_candidate": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "operation_ref": {
+              "type": "string"
+            },
+            "source_residue": {
+              "enum": [
+                "K",
+                "M"
+              ]
+            },
+            "product_residue": {
+              "enum": [
+                "ORN",
+                "D_ORN",
+                "DAB",
+                "D_DAB",
+                "DAP",
+                "NLE"
+              ]
+            },
+            "product_stereochemistry": {
+              "enum": [
+                "L",
+                "D"
+              ]
+            },
+            "max_positions": {
+              "const": 1
+            },
+            "respect_protected_positions": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "modificationRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "C_TERMINAL_AMIDATION",
+        "N_TERMINAL_ACETYLATION",
+        "D_AMINO_ACID_SUBSTITUTION",
+        "LIPIDATION",
+        "DISULFIDE_BOND",
+        "HEAD_TO_TAIL_CYCLIZATION",
+        "LACTAM_BRIDGE",
+        "N_METHYLATION",
+        "ORNITHINE",
+        "D_ORNITHINE",
+        "DIAMINOBUTYRIC_ACID",
+        "D_DIAMINOBUTYRIC_ACID",
+        "DIAMINOPROPIONIC_ACID",
+        "NORLEUCINE",
+        "HYDROCARBON_STAPLE",
+        "NONCANONICAL_RESIDUE_SUBSTITUTION",
+        "PEGYLATION",
+        "GLYCOSYLATION",
+        "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION",
+        "BRANCHED_LIPIDATION",
+        "CANONICAL_RESIDUE_SUBSTITUTION"
+      ],
+      "properties": {
+        "C_TERMINAL_AMIDATION": {
+          "$ref": "#/$defs/terminalAmidationRules"
+        },
+        "N_TERMINAL_ACETYLATION": {
+          "$ref": "#/$defs/terminalAcetylationRules"
+        },
+        "D_AMINO_ACID_SUBSTITUTION": {
+          "$ref": "#/$defs/dAminoAcidRules"
+        },
+        "LIPIDATION": {
+          "$ref": "#/$defs/lipidationRules"
+        },
+        "DISULFIDE_BOND": {
+          "$ref": "#/$defs/disulfideRules"
+        },
+        "HEAD_TO_TAIL_CYCLIZATION": {
+          "$ref": "#/$defs/headToTailRules"
+        },
+        "LACTAM_BRIDGE": {
+          "$ref": "#/$defs/lactamRules"
+        },
+        "N_METHYLATION": {
+          "$ref": "#/$defs/nMethylationRules"
+        },
+        "ORNITHINE": {
+          "$ref": "#/$defs/residueReplacementRules"
+        },
+        "D_ORNITHINE": {
+          "$ref": "#/$defs/residueReplacementRules"
+        },
+        "DIAMINOBUTYRIC_ACID": {
+          "$ref": "#/$defs/residueReplacementRules"
+        },
+        "D_DIAMINOBUTYRIC_ACID": {
+          "$ref": "#/$defs/residueReplacementRules"
+        },
+        "DIAMINOPROPIONIC_ACID": {
+          "$ref": "#/$defs/residueReplacementRules"
+        },
+        "NORLEUCINE": {
+          "$ref": "#/$defs/residueReplacementRules"
+        },
+        "HYDROCARBON_STAPLE": {
+          "$ref": "#/$defs/baseModification"
+        },
+        "NONCANONICAL_RESIDUE_SUBSTITUTION": {
+          "$ref": "#/$defs/baseModification"
+        },
+        "PEGYLATION": {
+          "$ref": "#/$defs/baseModification"
+        },
+        "GLYCOSYLATION": {
+          "$ref": "#/$defs/baseModification"
+        },
+        "GLUTAMATE_SIDECHAIN_TO_N_TERMINUS_CYCLIZATION": {
+          "$ref": "#/$defs/baseModification"
+        },
+        "BRANCHED_LIPIDATION": {
+          "$ref": "#/$defs/baseModification"
+        },
+        "CANONICAL_RESIDUE_SUBSTITUTION": {
+          "$ref": "#/$defs/baseModification"
+        }
+      }
+    }
+  }
+}
